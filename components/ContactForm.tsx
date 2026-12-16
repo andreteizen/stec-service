@@ -1,24 +1,28 @@
 "use client";
-import { useState } from "react";
+
+import { useState, type FormEvent } from "react";
+import { Arrow } from "./site-ui";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setStatus("sending");
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const form = event.currentTarget;
 
     try {
-      const res = await fetch("/api/contato", {
+      const response = await fetch("/api/contato", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-      if (!res.ok) throw new Error();
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
       form.reset();
       setStatus("ok");
     } catch {
@@ -26,27 +30,21 @@ export default function ContactForm() {
     }
   }
 
-  const input =
-    "w-full rounded-md border border-gray-300 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-sky/40";
-
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-xl bg-soft p-6">
-      <input name="nome" required placeholder="Seu nome" className={input} />
-      <input name="email" type="email" required placeholder="Seu e-mail" className={input} />
-      <input name="telefone" placeholder="Telefone (opcional)" className={input} />
-      <textarea name="mensagem" required rows={5} placeholder="Sua mensagem" className={input} />
-      {/* honeypot anti-spam: humanos não veem */}
-      <input name="site" tabIndex={-1} autoComplete="off" className="hidden" />
-
-      <button
-        disabled={status === "sending"}
-        className="w-full rounded-md bg-navy py-3 font-semibold text-white transition hover:bg-brand disabled:opacity-60"
-      >
-        {status === "sending" ? "Enviando..." : "Enviar mensagem"}
+    <form onSubmit={onSubmit} className="contact-form" aria-labelledby="form-title">
+      <h2 id="form-title">Envie uma mensagem</h2>
+      <label>Nome <input name="nome" required autoComplete="name" maxLength={160} /></label>
+      <label>E-mail <input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
+      <label>Telefone <span>(opcional)</span> <input name="telefone" type="tel" autoComplete="tel" maxLength={40} /></label>
+      <label>Mensagem <textarea name="mensagem" required rows={5} maxLength={5000} /></label>
+      <input type="text" name="site" hidden tabIndex={-1} autoComplete="off" />
+      <button type="submit" className="button button-primary" disabled={status === "sending"}>
+        {status === "sending" ? "Enviando…" : "Enviar mensagem"} <Arrow />
       </button>
-
-      {status === "ok" && <p className="text-green-700">Mensagem enviada! Retornaremos em breve.</p>}
-      {status === "error" && <p className="text-red-600">Erro ao enviar. Tente novamente ou use o e-mail ao lado.</p>}
+      <div role="status">
+        {status === "ok" && <p className="form-success">Mensagem enviada! Retornaremos em breve.</p>}
+        {status === "error" && <p className="form-error">Não foi possível enviar a mensagem. Tente novamente ou entre em contato por e-mail.</p>}
+      </div>
     </form>
   );
 }

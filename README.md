@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# STEC Engenharia
 
-## Getting Started
+Site institucional em Next.js, com informações sobre a empresa, áreas de atuação e formulário de contato. Textos, canais de atendimento e imagens foram revisados com base no [site anterior da STEC](https://www.steceng.com.br/).
 
-First, run the development server:
+## Desenvolvimento
 
-```bash
+```powershell
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [localhost:3000](http://localhost:3000). Para validar as alterações, execute `npm run lint` e `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Formulário de contato
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Defina as variáveis abaixo no ambiente da hospedagem ou em um arquivo local `.env.local`, sem versionar as credenciais:
 
-## Learn More
+| Variável | Finalidade |
+| --- | --- |
+| `RESEND_API_KEY` | Chave de envio da Resend |
+| `CONTACT_FROM` | Endereço remetente autorizado no domínio verificado da Resend |
+| `CONTACT_TO` | Endereço que receberá as mensagens do site |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sem essas variáveis, o formulário informa que a mensagem não pôde ser enviada; o telefone e o e-mail publicados continuam disponíveis.

@@ -1,31 +1,41 @@
-import { Resend } from "resend";
 import { NextResponse } from "next/server";
+import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
-
-export async function POST(req: Request) {
-  const { nome, email, telefone, mensagem, site } = await req.json();
-
-  if (site) return NextResponse.json({ ok: true }); // bot
-  if (!nome || !email || !mensagem || mensagem.length > 5000) {
+export async function POST(request: Request) {
+  const data: unknown = await request.json().catch(() => null);
+  if (!data || typeof data !== "object") {
     return NextResponse.json({ error: "Dados inválidos" }, { status: 400 });
   }
 
-  const { error } = await resend.emails.send({
-    from: process.env.CONTACT_FROM!,
-    to: process.env.CONTACT_TO!,
+  const { nome, email, telefone, mensagem, site } = {
+    nome: "nome" in data && typeof data.nome === "string" ? data.nome.trim() : "",
+    email: "email" in data && typeof data.email === "string" ? data.email.trim() : "",
+    telefone: "telefone" in data && typeof data.telefone === "string" ? data.telefone.trim() : "",
+    mensagem: "mensagem" in data && typeof data.mensagem === "string" ? data.mensagem.trim() : "",
+    site: "site" in data && data.site,
+  };
+  if (site) return NextResponse.json({ ok: true });
+  if (!nome || nome.length > 160 || nome.includes("\n") || nome.includes("\r") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || !mensagem || mensagem.length > 5000 || telefone.length > 40) {
+    return NextResponse.json({ error: "Dados inválidos" }, { status: 400 });
+  }
+
+  const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_FROM || !CONTACT_TO) {
+    console.error("Serviço de e-mail do formulário não configurado.");
+    return NextResponse.json({ error: "Envio indisponível" }, { status: 503 });
+  }
+
+  const { error } = await new Resend(RESEND_API_KEY).emails.send({
+    from: CONTACT_FROM,
+    to: CONTACT_TO,
     replyTo: email,
     subject: `Novo contato pelo site: ${nome}`,
-    html: `
-      <p><b>Nome:</b> ${esc(nome)}</p>
-      <p><b>E-mail:</b> ${esc(email)}</p>
-      <p><b>Telefone:</b> ${esc(telefone || "-")}</p>
-      <p><b>Mensagem:</b><br>${esc(mensagem).replace(/\n/g, "<br>")}</p>`,
+    text: `Nome: ${nome}\nE-mail: ${email}\nTelefone: ${telefone || "-"}\n\nMensagem:\n${mensagem}`,
   });
 
-  if (error) return NextResponse.json({ error: "Falha no envio" }, { status: 500 });
+  if (error) {
+    console.error("Falha no envio do formulário:", error.name);
+    return NextResponse.json({ error: "Falha no envio" }, { status: 502 });
+  }
   return NextResponse.json({ ok: true });
 }

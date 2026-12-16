@@ -1,33 +1,25 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ContactBanner, PageIntro } from "@/components/site-ui";
 
-export const metadata: Metadata = { title: "Sobre" };
-
-const servicos = [
-  "Comissionamento de usinas",
-  "Energia solar e renovável",
-  "Testes e ensaios elétricos",
-  "Suporte técnico em campo",
-];
+export const metadata: Metadata = { title: "A STEC" };
 
 export default function Sobre() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <h1 className="text-4xl font-bold text-navy">Quem somos</h1>
-      <p className="mt-6 max-w-3xl text-lg">
-        Fundada em 2010 por veteranos do setor elétrico brasileiro, a STEC Service surgiu como
-        especialista em comissionamento de usinas e se tornou referência nacional em energia
-        renovável. Do nosso primeiro projeto, na Usina de Tucuruí, às modernas fazendas solares do
-        Nordeste, construímos uma história de excelência técnica.
-      </p>
-
-      <h2 className="mt-14 text-2xl font-bold text-navy">O que fazemos</h2>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-        {servicos.map((s) => (
-          <li key={s} className="border-l-4 border-sky bg-soft px-5 py-4 font-medium">
-            {s}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <PageIntro label="A STEC Engenharia" title="Nossa trajetória no setor elétrico." description="Fundada em 2010, a STEC atua da concepção à operação de empreendimentos energéticos." />
+      <section className="section shell split-panel" aria-labelledby="historia-title">
+        <div className="about-copy">
+          <p className="eyebrow">Nossa história</p>
+          <h2 id="historia-title">De Tucuruí às novas fontes de energia.</h2>
+          <p>A STEC foi fundada por profissionais experientes do setor elétrico brasileiro. Seu primeiro projeto foi na Usina de Tucuruí, no Pará, com foco em comissionamento.</p>
+          <p>Com a expansão para os setores solar e eólico, a empresa passou a oferecer também projetos de engenharia, estudos de conexão e proteção, gestão de obras e manutenção de subestações.</p>
+        </div>
+        <div className="about-photo">
+          <Image src="/hidreletrica.webp" alt="Barragem de uma usina hidrelétrica" fill sizes="(max-width: 760px) 100vw, 50vw" />
+        </div>
+      </section>
+      <ContactBanner />
+    </>
   );
 }
