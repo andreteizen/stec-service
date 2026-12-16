@@ -1,69 +1,73 @@
 import Image from "next/image";
+import Link from "next/link";
+import { setores } from "@/components/site-content";
+import { Arrow, ContactBanner } from "@/components/site-ui";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero dark-section">
+        <Image src="/eolica.webp" alt="" fill sizes="(max-width: 760px) 100vw, 75vw" className="hero-image" preload unoptimized />
+        <div className="shell hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">Engenharia para o setor elétrico</p>
+            <h1>Engenharia que<br className="hero-break" /> move a energia<span>.</span></h1>
+            <p className="hero-description">Projetos, comissionamento e soluções integradas para usinas hidrelétricas, solares e eólicas.</p>
+            <div className="hero-actions">
+              <Link href="/projetos" className="button button-light">Conheça nossa atuação <Arrow /></Link>
+              <Link href="/contato" className="button button-outline">Fale com a equipe</Link>
+            </div>
+          </div>
+          <p className="hero-caption"><span>03</span> Geração eólica</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="metrics" aria-label="A STEC em números">
+        <dl className="shell metrics-grid">
+          <div><dt>Fundação da STEC</dt><dd>2010</dd></div>
+          <div><dt>Capacidade instalada</dt><dd>12 <span>GW</span></dd></div>
+          <div><dt>Fontes renováveis atendidas</dt><dd>03</dd></div>
+        </dl>
+      </section>
+
+      <section className="section shell" aria-labelledby="setores-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Áreas de atuação</p>
+            <h2 id="setores-title">Três fontes, uma<br className="hero-break" /> especialidade: energia.</h2>
+          </div>
+          <p>Atuamos da concepção do projeto à operação, com serviços de engenharia para geração, transmissão e distribuição de energia.</p>
         </div>
-      </main>
-    </div>
+        <div className="sector-grid">
+          {setores.map((setor, index) => (
+            <Link href={`/projetos#${setor.id}`} className="sector-card" key={setor.id}>
+              <div className="sector-photo">
+                <Image src={setor.imagem} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
+                <span className="sector-index">0{index + 1}</span>
+              </div>
+              <div className="sector-copy">
+                <div><h3>{setor.nome}</h3><p>{setor.descricao}</p></div>
+                <span className="card-arrow"><Arrow /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section about-section" aria-labelledby="sobre-title">
+        <div className="shell split-panel">
+          <div className="about-photo">
+            <Image src="/subestacao.webp" alt="Equipamentos e estruturas de uma subestação de energia" fill sizes="(max-width: 760px) 100vw, 50vw" />
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow">A STEC Engenharia</p>
+            <h2 id="sobre-title">Do comissionamento à operação.</h2>
+            <p>Fundada em 2010 por profissionais do setor elétrico, a STEC iniciou sua trajetória na Usina de Tucuruí. Desde então, ampliou sua atuação para projetos solares e eólicos, estudos técnicos, gestão de obras e manutenção de subestações.</p>
+            <Link className="text-link" href="/sobre">Conheça nossa história <Arrow /></Link>
+          </div>
+        </div>
+      </section>
+      <ContactBanner />
+    </>
   );
 }
