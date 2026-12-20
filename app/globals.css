@@ -3,13 +3,13 @@
 :root {
   color-scheme: light;
   --navy: #091a32;
-  --navy-deep: #080f1c;
   --ink: #101b2d;
   --blue: #1b4f85;
   --sky: #9ed3ff;
   --muted: #4b5b71;
   --line: #dbe3ed;
   --soft: #f1f5fa;
+  --brand-surface: #fff;
 }
 
 body {
@@ -26,7 +26,7 @@ main { flex: 1; }
 a, button { -webkit-tap-highlight-color: transparent; }
 button:not(:disabled) { cursor: pointer; }
 :focus-visible { outline: 3px solid #2583d4; outline-offset: 4px; }
-.dark-section :focus-visible, .site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--sky); }
+.dark-section :focus-visible { outline-color: var(--sky); }
 .skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 40; background: #fff; padding: .75rem 1rem; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 
@@ -78,13 +78,13 @@ h3 { font-size: 1.32rem; letter-spacing: -.025em; line-height: 1.25; }
 .text-link { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; color: var(--blue); font-weight: 700; }
 .text-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 
-.site-header { position: sticky; top: 0; z-index: 10; color: #fff; background: var(--navy-deep); border-bottom: 1px solid #ffffff21; }
+.site-header { position: sticky; top: 0; z-index: 10; color: var(--navy); background: var(--brand-surface); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.site-logo { display: block; width: 8rem; height: auto; }
+.site-logo { display: block; width: 9.5rem; height: auto; }
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.75rem); }
-.site-nav a { color: #c7d4e6; font-size: .9rem; font-weight: 600; padding: .65rem 0; }
-.site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; }
-.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 2px; text-underline-offset: .65rem; }
+.site-nav a { color: var(--muted); font-size: .9rem; font-weight: 600; padding: .65rem 0; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--blue); }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .65rem; }
 .header-cta { min-height: 2.65rem; padding-block: .5rem; }
 .menu-toggle { display: none; }
 
@@ -163,13 +163,13 @@ a.sector-card:hover .card-arrow { background: var(--navy); color: #fff; border-c
 .form-error { color: #9c2421; }
 .form-success { color: #1a6441; }
 
-.site-footer { background: var(--navy-deep); color: #c8d4e5; }
+.site-footer { background: var(--brand-surface); color: var(--ink); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.5rem 2rem; padding-block: 2.75rem; }
-.footer-grid h2 { margin-bottom: .65rem; font-size: .95rem; letter-spacing: 0; color: #fff; }
+.footer-grid h2 { margin-bottom: .65rem; font-size: .95rem; letter-spacing: 0; color: var(--navy); }
 .footer-grid ul, .footer-grid address { display: grid; gap: .35rem; font-size: .9rem; font-style: normal; justify-items: start; }
 .footer-description { margin-top: .75rem; max-width: 18rem; font-size: .9rem; }
-.footer-grid a:hover { color: #fff; text-decoration: underline; }
-.footer-legal { border-top: 1px solid #ffffff25; padding-block: 1.1rem; font-size: .8rem; }
+.footer-grid a:hover { color: var(--blue); text-decoration: underline; }
+.footer-legal { border-top: 1px solid var(--line); padding-block: 1.1rem; font-size: .8rem; }
 
 @media (max-width: 880px) {
   .header-cta { display: none; }
@@ -177,9 +177,9 @@ a.sector-card:hover .card-arrow { background: var(--navy); color: #fff; border-c
 
 @media (max-width: 760px) {
   .header-inner { min-height: 4.25rem; }
-  .site-logo { width: 7rem; }
+  .site-logo { width: 8rem; }
   .menu-toggle { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .4rem .65rem; border: 1px solid #8d9fb780; border-radius: .3rem; font-size: .9rem; }
-  .site-nav { display: none; position: absolute; inset: 100% 0 auto; padding: .65rem 1rem 1rem; background: var(--navy-deep); border-bottom: 1px solid #ffffff35; }
+  .site-nav { display: none; position: absolute; inset: 100% 0 auto; padding: .65rem 1rem 1rem; background: var(--brand-surface); border-bottom: 1px solid var(--line); }
   .site-nav.is-open { display: grid; gap: 0; }
   .site-nav a { padding: .8rem .4rem; }
   .hero-inner { min-height: 33rem; padding-block: 4rem 5.5rem; }

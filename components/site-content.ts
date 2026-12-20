@@ -1,5 +1,5 @@
 export const contato = {
-  email: "contato@steceng.com.br",
+  email: "comercial@steceng.com.br",
   telefone: "(14) 99655-2500",
   telefoneHref: "tel:+5514996552500",
   rua: "Av. Pedro Marini, 930",

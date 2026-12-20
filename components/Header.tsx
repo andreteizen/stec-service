@@ -40,7 +40,7 @@ export default function Header() {
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
         </nav>
-        <Link className="button button-outline header-cta" href="/contato">Fale com a STEC <Arrow /></Link>
+        <Link className="button button-primary header-cta" href="/contato">Fale com a STEC <Arrow /></Link>
       </div>
     </header>
   );
